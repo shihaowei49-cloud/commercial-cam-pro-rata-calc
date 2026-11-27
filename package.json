@@ -1,0 +1,22 @@
+{
+  "name": "commercial-cam-pro-rata-calc",
+  "version": "1.0.0",
+  "description": "Exact-cent NNN commercial lease CAM reconciliation for occupancy gross-up, controllable caps and base-year stops.",
+  "type": "module",
+  "exports": "./src/index.js",
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shihaowei49-cloud/commercial-cam-pro-rata-calc.git"
+  },
+  "homepage": "https://shihaowei49-cloud.github.io/commercial-cam-pro-rata-calc/"
+}

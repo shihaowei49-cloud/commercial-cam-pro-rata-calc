@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Calculate a tenant's commercial lease CAM true-up with exact-cent gross-up, cap, stop, and area share math.">
+  <title>Commercial CAM Reconciliation</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./demo.js"></script>
+</head>
+<body>
+  <header class="masthead wrap">
+    <span>Commercial lease accounting</span>
+    <a href="https://github.com/shihaowei49-cloud/commercial-cam-pro-rata-calc">View source on GitHub</a>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>CAM reconciliation</h1>
+      <p>Calculate a tenant's year-end true-up from operating expenses, lease limits, and advances.</p>
+    </div>
+    <noscript><p>Enable JavaScript to calculate the statement in this browser.</p></noscript>
+    <div class="workspace">
+      <form id="calculator" novalidate>
+        <fieldset>
+          <legend>Area and occupancy</legend>
+          <div class="fields">
+            <label>Property rentable area <input name="propertyArea" inputmode="numeric" value="20000" required></label>
+            <label>Tenant rentable area <input name="tenantArea" inputmode="numeric" value="2000" required></label>
+            <label>Actual occupancy (%) <input name="actual" inputmode="decimal" value="80" required></label>
+            <label>Gross-up target (%) <input name="target" inputmode="decimal" value="100" required></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Annual building costs (USD)</legend>
+          <div class="fields">
+            <label>Fixed controllable <input name="fixedControllable" inputmode="decimal" value="20000" required></label>
+            <label>Variable controllable <input name="variableControllable" inputmode="decimal" value="80000" required></label>
+            <label>Fixed uncontrollable <input name="fixedUncontrollable" inputmode="decimal" value="40000" required></label>
+            <label>Variable uncontrollable <input name="variableUncontrollable" inputmode="decimal" value="0" required></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Lease terms and billing</legend>
+          <div class="fields">
+            <label>Cap method
+              <select name="capMode">
+                <option value="cumulative">Cumulative (linear)</option>
+                <option value="compounded">Compounded</option>
+                <option value="none">No cap</option>
+              </select>
+            </label>
+            <label>Anchor controllable pool ($) <input name="anchor" inputmode="decimal" value="100000" required></label>
+            <label>Annual cap increase (%) <input name="increase" inputmode="decimal" value="5" required></label>
+            <label>Years from anchor <input name="years" inputmode="numeric" value="3" required></label>
+            <label>Building base-year stop ($) <input name="stop" inputmode="decimal" value="100000" required></label>
+            <label>Tenant advances ($) <input name="advances" inputmode="decimal" value="5000" required></label>
+          </div>
+        </fieldset>
+        <button type="submit">Reconcile CAM</button>
+      </form>
+      <section class="statement" aria-labelledby="statement-heading">
+        <h2 id="statement-heading">Tenant statement</h2>
+        <p id="error" role="alert" hidden></p>
+        <div id="report" aria-live="polite" hidden>
+          <div class="total"><span id="status"></span><strong id="total"></strong></div>
+          <dl id="ledger"></dl>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap">
+    <p>Related workflows</p>
+    <nav aria-label="Related workflows">
+      <a href="https://camrecon.shihaoeth.site/?utm_source=github_oss&amp;utm_medium=repo_pages&amp;utm_campaign=quality_wave_3">CAMReconPack</a>
+      <a href="https://rentledger.shihaoeth.site/?utm_source=github_oss&amp;utm_medium=repo_pages&amp;utm_campaign=quality_wave_3">RentLedgerPack</a>
+    </nav>
+  </footer>
+</body>
+</html>

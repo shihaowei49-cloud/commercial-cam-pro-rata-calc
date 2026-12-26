@@ -59,6 +59,6 @@ Both modes round the final ceiling once. The compounded mode grows the contractu
 
 Run `node --test` from the checkout. Serve the demo locally with `python3 -m http.server 8000 --directory docs` and visit `http://localhost:8000/`. For GitHub Pages, use the publication branch's `/docs` folder. If you edit the library, sync the Pages copy with `cp src/index.js docs/lib.js`.
 
-Related workflows include reconciliation packs and rent ledgers. [CAMReconPack](https://camrecon.shihaoeth.site/?utm_source=github_oss&utm_medium=repo_pages&utm_campaign=quality_wave_3) · [RentLedgerPack](https://rentledger.shihaoeth.site/?utm_source=github_oss&utm_medium=repo_pages&utm_campaign=quality_wave_3)
+Related workflows include reconciliation packs and rent ledgers. [CAMReconPack](https://camrecon.anvildeck.com/?utm_source=github_oss&utm_medium=repo_pages&utm_campaign=quality_wave_3) · [RentLedgerPack](https://rentledger.anvildeck.com/?utm_source=github_oss&utm_medium=repo_pages&utm_campaign=quality_wave_3)
 
 [MIT license](./LICENSE)
